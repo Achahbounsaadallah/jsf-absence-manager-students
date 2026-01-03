@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="/templates/template.xhtml">
+
+    <!-- ===== Titre de la page ===== -->
+    <ui:define name="title">
+        Accueil - ENSA
+    </ui:define>
+
+    <!-- ===== Contenu ===== -->
+    <ui:define name="content">
+
+        <div class="accueil-container">
+
+            <h1>Bienvenue à l’École Nationale des Sciences Appliquées</h1>
+
+            <p class="subtitle">
+                Système de gestion des étudiants et du suivi des absences
+            </p>
+
+            <hr/>
+
+            <h3>Présentation</h3>
+            <p>
+                L’École Nationale des Sciences Appliquées (ENSA) est un établissement
+                d’enseignement supérieur spécialisé dans la formation des ingénieurs
+                hautement qualifiés dans différents domaines scientifiques et techniques.
+            </p>
+
+            <p>
+                Cette application permet de gérer :
+            </p>
+
+            <ul>
+                <li>📘 Les informations des étudiants</li>
+                <li>📊 Le suivi des absences</li>
+                <li>⚠️ La génération de la liste noire (taux d’absence ≥ 50 %)</li>
+                <li>🔍 La recherche et la consultation des étudiants</li>
+            </ul>
+
+            <hr/>
+
+            <h3>Fonctionnalités principales</h3>
+
+            <div class="button-group">
+                <h:button value="📋 Liste des étudiants"
+                          outcome="listeEtudiants"
+                          styleClass="btn btn-primary"/>
+
+                <h:button value="➕ Ajouter un étudiant"
+                          outcome="ajouterEtudiant"
+                          styleClass="btn btn-success"/>
+
+                <h:button value="⚠️ Liste noire"
+                          outcome="listeNoireEtudiants"
+                          styleClass="btn btn-danger"/>
+
+                <h:button value="🔍 Rechercher un étudiant"
+                          outcome="rechercherEtudiant"
+                          styleClass="btn btn-secondary"/>
+            </div>
+
+            <hr/>
+
+            <p class="footer-text">
+                © 2025 – École Nationale des Sciences Appliquées  
+                <br/>
+                Projet académique – Java EE / JSF / JDBC
+            </p>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>
+</html>

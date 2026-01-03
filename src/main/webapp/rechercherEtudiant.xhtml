@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="/templates/template.xhtml">
+
+    <ui:define name="title">
+        Rechercher un Étudiant
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h2>Recherche d’un étudiant par ID</h2>
+
+        <h:messages globalOnly="true" styleClass="messages"/>
+
+        <h:form>
+            <h:panelGrid columns="2">
+
+                <h:outputLabel for="id" value="ID Étudiant :" />
+                <h:inputText id="id"
+                             value="#{rechercheEtudiantBean.id}"
+                             required="true"
+                             requiredMessage="L'id est obligatoire">
+                    <f:validateLongRange minimum="1"/>
+                </h:inputText>
+
+            </h:panelGrid>
+
+            <br/>
+
+            <h:commandButton value="Rechercher"
+                             action="#{rechercheEtudiantBean.rechercher}"
+                             styleClass="btn btn-primary"/>
+        </h:form>
+
+        <br/>
+
+        <!-- Affichage du résultat -->
+        <h:panelGroup rendered="#{not empty rechercheEtudiantBean.etudiant}">
+            <h3>Détails de l'étudiant</h3>
+
+            <h:panelGrid columns="2" border="1" cellpadding="5">
+
+                <h:outputText value="Nom :" />
+                <h:outputText value="#{rechercheEtudiantBean.etudiant.nom}" />
+
+                <h:outputText value="Prénom :" />
+                <h:outputText value="#{rechercheEtudiantBean.etudiant.prenom}" />
+
+                <h:outputText value="CNE :" />
+                <h:outputText value="#{rechercheEtudiantBean.etudiant.cne}" />
+
+                <h:outputText value="Niveau :" />
+                <h:outputText value="#{rechercheEtudiantBean.etudiant.niveau}" />
+
+            </h:panelGrid>
+        </h:panelGroup>
+
+    </ui:define>
+
+</ui:composition>
+</html>

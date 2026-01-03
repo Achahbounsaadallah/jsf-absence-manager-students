@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="/templates/template.xhtml">
+
+    <ui:define name="title">
+        Liste des Étudiants
+    </ui:define>
+
+    <ui:define name="content">
+
+        <h2>Liste des étudiants</h2>
+
+        <h:messages globalOnly="true" styleClass="messages"/>
+
+        
+
+        <h:dataTable value="#{listeEtudiantsBean.etudiants}"
+             var="e"
+             rendered="#{not empty listeEtudiantsBean.etudiants}"
+             styleClass="table"
+             border="1"
+             cellpadding="5"
+             cellspacing="0">
+
+    <h:column>
+        <f:facet name="header">ID</f:facet>
+        #{e.id}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Nom</f:facet>
+        #{e.nom}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Prénom</f:facet>
+        #{e.prenom}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">CNE</f:facet>
+        #{e.cne}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Niveau</f:facet>
+        #{e.niveau}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Absences</f:facet>
+        #{e.heuresAbsence}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Heures cours</f:facet>
+        #{e.heuresCours}
+    </h:column>
+
+</h:dataTable>
+        
+
+        <br/>
+
+        <div class="button-group">
+            <h:button value="Ajouter un étudiant"
+                      outcome="ajouterEtudiant"
+                      styleClass="btn btn-primary"/>
+        </div>
+
+    </ui:define>
+
+</ui:composition>
+</html>
